@@ -1,0 +1,19 @@
+apiVersion: automation.cloudbees.io/v1alpha1
+kind: workflow
+name: dwag
+jobs:
+  build:
+    steps:
+      - name: Retry leak
+        uses: docker://golang:1.20.3-alpine3.17
+        shell: sh
+        run: |
+          printf "secret-token-123" | cloudbees mask
+          printf "token" | cloudbees mask
+          printf "password123" | cloudbees mask
+          printf "word" | cloudbees mask
+
+          echo "auth secret-token-999"
+          echo "login password999"
+on:
+  workflow_dispatch:
